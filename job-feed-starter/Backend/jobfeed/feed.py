@@ -13,15 +13,18 @@ CITY_ALIASES = {
     "navi mumbai": "Mumbai",
     "pune": "Pune",
 }
-## use of .stripe().casefold() make it case insensetive
 
+## use of .stripe().casefold() make it case insensetive
 def load(path="data/jobs.json"):
     with open(path) as f:
         return json.load(f)
 
+
 def normalize_city(city):
     c = city.strip().casefold()
     return CITY_ALIASES.get(c, c.title())
+
+
 ## pyhton compare string lexicographically && map() does the conversation
 def min_years(experience):
     """Smallest number of years a post accepts. 'Fresher'/'Internship' = 0."""
@@ -31,10 +34,12 @@ def min_years(experience):
     nums = re.findall(r"\d+", e)
     return min(map(int,nums)) if nums else None
 
+
 def is_fresher(job):
     """A post is for freshers if it accepts 0 or 1 years."""
     y = min_years(job["experience"])
     return y is not None and y <= 1
+
 
 def dedupe(jobs):
     """Remove duplicate jobs while preserving original data."""
