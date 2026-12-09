@@ -21,7 +21,7 @@ export default function HomePage() {
   const handleSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     // The home feed shows all experience levels, so the search keeps fresher_only off.
-    navigate(buildSearchUrl({ q: titleInput.trim(), city, fresherOnly: false }));
+    navigate(buildSearchUrl({ q: titleInput.trim(), city, fresherOnly: true }));
   };
 
   const handleRetry = () => {

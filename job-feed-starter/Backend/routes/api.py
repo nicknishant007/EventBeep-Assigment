@@ -9,19 +9,21 @@ router = APIRouter()
 JOBS_FILE = Path(__file__).resolve().parent.parent / "data" / "jobs.json"
 
 
+# Home page: return all jobs with pagination.
 @router.get("/jobs", response_class=JSONResponse)
 def list_jobs(
     limit: int = Query(default=20, ge=1, le=100),
     cursor: str | None = None,
 ):
-    """Return all unique jobs for the home page, newest first."""
     jobs = get_all_jobs(load(JOBS_FILE))
+
     try:
         return paginate_jobs(jobs, limit=limit, cursor=cursor)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+# Search page: apply filters, fresher-only by default.
 @router.get("/jobs/search", response_class=JSONResponse)
 def search_jobs(
     city: str | None = None,
@@ -30,14 +32,15 @@ def search_jobs(
     limit: int = Query(default=20, ge=1, le=100),
     cursor: str | None = None,
 ):
-    """Search fresher jobs by city and title, newest first."""
     jobs = load(JOBS_FILE)
+
     results = search(
         jobs,
         city=city,
         role_contains=q,
         fresher_only=fresher_only,
     )
+
     try:
         return paginate_jobs(results, limit=limit, cursor=cursor)
     except ValueError as exc:
